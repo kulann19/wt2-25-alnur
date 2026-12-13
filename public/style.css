@@ -1,0 +1,154 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6f4;
+  color: #1d2b24;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #1f7a4d;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a {
+  margin-left: 12px;
+  font-weight: normal;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid #d5e0da;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  font-size: 1rem;
+  border: 1px solid #b7c7be;
+  border-radius: 6px;
+}
+
+button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  color: white;
+  background: #1f7a4d;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #17603c;
+}
+
+.error-box {
+  padding: 12px;
+  margin-bottom: 16px;
+  color: #8a1c1c;
+  background: #fde8e8;
+  border: 1px solid #f0a8a8;
+  border-radius: 6px;
+}
+
+.field-error {
+  margin: 4px 0 0;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+.category {
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.category.optimal,
+.badge.optimal {
+  background: #dcf5e3;
+  color: #14632f;
+}
+
+.category.acceptable,
+.badge.acceptable {
+  background: #fff4cc;
+  color: #7a5a00;
+}
+
+.category.overpaying,
+.badge.overpaying {
+  background: #fde2e0;
+  color: #9b1c13;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #e2e9e5;
+}
+
+.links a {
+  margin-right: 16px;
+}
+
+footer {
+  padding: 16px;
+  text-align: center;
+  color: #4d5f55;
+  border-top: 1px solid #d5e0da;
+}
