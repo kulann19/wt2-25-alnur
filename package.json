@@ -1,0 +1,14 @@
+{
+  "name": "wt2-25-alnur",
+  "version": "1.0.0",
+  "description": "WT2 variant 25 - City Bike Sharing: ride fare and CO2 calculator (plain Node.js)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "author": "Kulan Alnur",
+  "license": "ISC",
+  "type": "commonjs"
+}
