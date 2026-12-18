@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<% if (message) { %><p class="success-box"><%= message %></p><% } %>
+<h1><%= station.name %></h1>
+<section class="card">
+  <dl>
+    <dt>Address</dt><dd><%= station.address %></dd>
+    <dt>Status</dt><dd><span class="badge <%= station.status %>"><%= station.status %></span></dd>
+    <dt>Capacity</dt><dd><%= station.capacity %></dd>
+    <dt>Available bikes</dt><dd><%= station.availableBikes %></dd>
+    <dt>Opening date</dt><dd><%= station.openedAt %></dd>
+    <dt>Description</dt><dd><%= station.description || '-' %></dd>
+    <dt>Created</dt><dd><%= new Date(station.createdAt).toLocaleString('en-GB') %></dd>
+    <dt>Updated</dt><dd><%= new Date(station.updatedAt).toLocaleString('en-GB') %></dd>
+  </dl>
+  <div class="actions">
+    <a class="button" href="/stations/<%= station.id %>/edit">Edit</a>
+    <form method="POST" action="/stations/<%= station.id %>/delete" data-confirm="Delete this station?">
+      <button class="danger" type="submit">Delete</button>
+    </form>
+    <a class="button secondary" href="/stations">Back to the list</a>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1>City Bike Sharing</h1>
+<section class="card">
+  <p>City bike sharing lets people take a bike at one station and return it at another one.
+     This site helps to manage the stations: where they are, how many docks they have and how many bikes are free now.</p>
+  <p class="actions">
+    <a class="button" href="/stations">All stations</a>
+    <a class="button secondary" href="/stations/new">Add a station</a>
+    <a class="button secondary" href="/calculator">Fare calculator</a>
+  </p>
+</section>
+<section class="card">
+  <h2>JSON API</h2>
+  <p><a href="/api/stations">/api/stations</a></p>
+  <p><a href="/api/calculate?minutes=120&amp;plan=subscription&amp;distance=20">/api/calculate?minutes=120&amp;plan=subscription&amp;distance=20</a></p>
+</section>
+<%- include('partials/footer') %>

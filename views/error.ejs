@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<h1><%= title %></h1>
+<div class="error-box">
+  <p><%= message %></p>
+  <% if (Object.keys(fields).length > 0) { %>
+    <ul>
+      <% for (const field in fields) { %><li><%= fields[field] %></li><% } %>
+    </ul>
+  <% } %>
+</div>
+<p class="actions">
+  <a class="button" href="/stations">All stations</a>
+  <a class="button secondary" href="/">Home</a>
+</p>
+<%- include('partials/footer') %>

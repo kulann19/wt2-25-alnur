@@ -1,0 +1,122 @@
+[
+  {
+    "id": "a1b8a54a-6a43-4e7a-89da-dbfea1da8ed7",
+    "name": "Abay Square",
+    "address": "Dostyk Ave 56, Almaty",
+    "capacity": 24,
+    "availableBikes": 15,
+    "status": "active",
+    "openedAt": "2019-05-12",
+    "description": "Near the Palace of the Republic and the Kok-Tobe cable car.",
+    "createdAt": "2026-12-14T09:00:00.000Z",
+    "updatedAt": "2026-12-14T09:00:00.000Z"
+  },
+  {
+    "id": "2dab5e41-85ee-4909-93f9-ff24159d7495",
+    "name": "Panfilov Park",
+    "address": "Gogol St 40, Almaty",
+    "capacity": 20,
+    "availableBikes": 8,
+    "status": "active",
+    "openedAt": "2018-04-20",
+    "description": "Main entrance of the park, close to Zenkov Cathedral.",
+    "createdAt": "2026-12-14T09:10:00.000Z",
+    "updatedAt": "2026-12-14T09:10:00.000Z"
+  },
+  {
+    "id": "1e7da96b-d7b5-4891-ac3f-22a0997d1ae6",
+    "name": "KBTU Campus",
+    "address": "Tole Bi St 59, Almaty",
+    "capacity": 18,
+    "availableBikes": 4,
+    "status": "active",
+    "openedAt": "2021-09-01",
+    "description": "Student station. Responsible person: Kulan Alnur, student ID 253241.",
+    "createdAt": "2026-12-14T09:20:00.000Z",
+    "updatedAt": "2026-12-14T09:20:00.000Z"
+  },
+  {
+    "id": "619a161a-5ca3-4597-a950-ad86acc78a78",
+    "name": "Green Bazaar",
+    "address": "Zhibek Zholy Ave 53, Almaty",
+    "capacity": 16,
+    "availableBikes": 0,
+    "status": "active",
+    "openedAt": "2019-06-03",
+    "description": "Busy station, bikes are often taken in the morning.",
+    "createdAt": "2026-12-14T09:30:00.000Z",
+    "updatedAt": "2026-12-14T09:30:00.000Z"
+  },
+  {
+    "id": "7cf6d5b4-259d-4a6a-a14d-7159810dd493",
+    "name": "Arbat",
+    "address": "Zhibek Zholy Ave 85, Almaty",
+    "capacity": 22,
+    "availableBikes": 17,
+    "status": "active",
+    "openedAt": "2018-04-20",
+    "description": "Pedestrian street in the city centre.",
+    "createdAt": "2026-12-14T09:40:00.000Z",
+    "updatedAt": "2026-12-14T09:40:00.000Z"
+  },
+  {
+    "id": "c5f1d210-783e-4167-8742-6999ae439529",
+    "name": "First President Park",
+    "address": "Navoi St 1, Almaty",
+    "capacity": 30,
+    "availableBikes": 21,
+    "status": "active",
+    "openedAt": "2020-07-15",
+    "description": "Popular start point for long rides.",
+    "createdAt": "2026-12-14T09:50:00.000Z",
+    "updatedAt": "2026-12-14T09:50:00.000Z"
+  },
+  {
+    "id": "178fa0e4-6c61-4e62-b384-fe947e1a647c",
+    "name": "Almaty-2 Railway Station",
+    "address": "Abylai Khan Ave 1, Almaty",
+    "capacity": 28,
+    "availableBikes": 12,
+    "status": "active",
+    "openedAt": "2019-08-10",
+    "description": "In front of the main building of the railway station.",
+    "createdAt": "2026-12-14T10:00:00.000Z",
+    "updatedAt": "2026-12-14T10:00:00.000Z"
+  },
+  {
+    "id": "1b805a2d-28c6-4cbe-8754-fe98fc3205ae",
+    "name": "Central Stadium",
+    "address": "Abay Ave 48, Almaty",
+    "capacity": 26,
+    "availableBikes": 5,
+    "status": "maintenance",
+    "openedAt": "2018-05-01",
+    "description": "Six docks are under repair.",
+    "createdAt": "2026-12-14T10:10:00.000Z",
+    "updatedAt": "2026-12-14T10:10:00.000Z"
+  },
+  {
+    "id": "4e9c0996-0612-4bf1-918f-c3c27a321e77",
+    "name": "Botanical Garden",
+    "address": "Timiryazev St 36, Almaty",
+    "capacity": 14,
+    "availableBikes": 9,
+    "status": "active",
+    "openedAt": "2022-04-18",
+    "description": "Station at the north gate.",
+    "createdAt": "2026-12-14T10:20:00.000Z",
+    "updatedAt": "2026-12-14T10:20:00.000Z"
+  },
+  {
+    "id": "220d42c1-8cb4-4894-9674-f68adb9cb035",
+    "name": "Sairan Lake",
+    "address": "Tole Bi St 285, Almaty",
+    "capacity": 12,
+    "availableBikes": 0,
+    "status": "closed",
+    "openedAt": "2017-06-25",
+    "description": "Closed because of road works.",
+    "createdAt": "2026-12-14T10:30:00.000Z",
+    "updatedAt": "2026-12-14T10:30:00.000Z"
+  }
+]
