@@ -1,43 +1,16 @@
 # WT2 – Variant 25: City Bike Sharing
 
-**Assignment 1 – Server-Side Programming Fundamentals with Node.js**
+**Assignment 2 – Express 5 application with MVC architecture**
 
-Student: Kulan Alnur · Student ID: YOUR_STUDENT_ID · Group: SE-2524
+Student: Kulan Alnur · Student ID: 253241 · Group: SE-2524
 
-A small web service written with the built-in `http` module only (no Express, no dependencies).
-The user enters ride minutes, a plan and a distance. The server validates the data, calculates
-the fare for every plan, finds the cheapest plan and the CO₂ saved, stores the result in
-`data/history.json` and returns an HTML page or JSON.
+A server-rendered web application for managing bike stations: list, details, create, update and
+delete. It also has read-only JSON endpoints and the fare calculator from Assignment 1.
+Data is stored in `data/stations.json`.
 
-## Calculator (variant 25)
+## How to run
 
-| Plan | Rule |
-|---|---|
-| Pay-as-you-go | 200 KZT unlock + 30 KZT/min |
-| Day pass | first 60 min free, then 20 KZT/min |
-| Subscription | first 45 min free, then 15 KZT/min |
-
-CO₂ saved = distance × 120 g.
-
-Category (how much more the chosen plan costs than the cheapest one):
-
-| Overpay | Category | Colour |
-|---|---|---|
-| 0 KZT | optimal | green |
-| 1–500 KZT | acceptable | yellow |
-| more than 500 KZT | overpaying | red |
-
-## Input limits (same on client and server)
-
-| Field | Rule |
-|---|---|
-| minutes | whole number, 1–1440 |
-| plan | `pay-as-you-go`, `day-pass` or `subscription` |
-| distance | number with at most one decimal, 0.1–100 km |
-
-## How to install and run
-
-Requirements: Node.js 24 LTS or newer.
+Requirements: Node.js 22 or newer.
 
 ```bash
 git clone https://github.com/kulann19/wt2-25-alnur.git
@@ -47,80 +20,119 @@ npm test
 npm start
 ```
 
-Open http://localhost:3000
-
-Development mode with auto-restart: `npm run dev`
-
-## Environment variables
+Open http://localhost:3000. Development mode with auto-restart: `npm run dev`.
 
 | Variable | Default | Description |
 |---|---|---|
 | PORT | 3000 | Port of the HTTP server |
+| STATIONS_FILE | data/stations.json | Data file; tests use a temporary copy |
 
-See `.env.example`.
+## Main resource: station
 
-## Endpoints
+| Field | Type | Rule |
+|---|---|---|
+| id | UUID | created by the server |
+| name | string | required, 3–100 characters, unique |
+| address | string | required, 5–200 characters |
+| capacity | integer | required, 1–100 |
+| availableBikes | integer | required, 0–100, not more than capacity |
+| status | enum | required: active, maintenance, closed |
+| openedAt | date | required, 2010-01-01 – 2030-12-31 |
+| description | string | optional, up to 500 characters |
+| createdAt, updatedAt | date and time | set by the server |
 
-| Method | Path | Input | Success | Errors |
+## Pages
+
+| Method | Path | Purpose | Success | Errors |
 |---|---|---|---|---|
-| GET | `/` | – | 200 HTML form | – |
-| GET | `/style.css` | – | 200 text/css | – |
-| POST | `/calculate` | form body: minutes, plan, distance | 200 HTML result | 400 HTML form with errors, 413 if body > 10 KB |
-| GET | `/api/calculate` | query: minutes, plan, distance | 200 JSON result | 400 JSON ValidationError |
-| GET | `/api/history` | `?limit=` 1–100 (default 20) | 200 JSON array, newest first | 400 invalid limit |
-| DELETE | `/api/history` | – | 204 empty body | – |
-| GET | `/api/history.csv` | – | 200 CSV file | – |
-| GET | `/about` | – | 200 HTML | – |
-| any | unknown path | – | – | 404 HTML (JSON for `/api/...`) |
-| wrong method | known path | – | – | 405 with `Allow` header |
+| GET | `/` | Home | 200 | – |
+| GET | `/stations` | List with search, filter, sort, pagination | 200 | 400 |
+| GET | `/stations/new` | Empty form | 200 | – |
+| POST | `/stations` | Create | 303 to `/stations/:id` | 400, 409 (form with errors) |
+| GET | `/stations/:id` | Details | 200 | 404 |
+| GET | `/stations/:id/edit` | Filled form | 200 | 404 |
+| POST | `/stations/:id` | Update | 303 to `/stations/:id` | 400, 409 (form with errors), 404 |
+| POST | `/stations/:id/delete` | Delete after confirmation | 303 to `/stations` | 404 |
+| GET | `/calculator` | Fare calculator from A1 | 200 | 400 |
+| GET | `/about` | Information about the student | 200 | – |
 
-Example: `GET /api/calculate?minutes=120&plan=subscription&distance=20`
+## JSON endpoints
 
-```json
-{
-  "input": { "minutes": 120, "plan": "subscription", "distance": 20 },
-  "result": {
-    "fares": { "pay-as-you-go": 3800, "day-pass": 1200, "subscription": 1125 },
-    "selectedPlan": "subscription",
-    "cheapestPlan": "subscription",
-    "overpay": 0,
-    "category": "optimal",
-    "co2SavedGrams": 2400
-  },
-  "calculatedAt": "2026-12-13T07:57:51.585Z"
-}
-```
+| Method | Path | Success | Errors |
+|---|---|---|---|
+| GET | `/api/stations` | 200, array | 400 |
+| GET | `/api/stations/:id` | 200, object | 404 |
+| GET | `/api/calculate?minutes=&plan=&distance=` | 200, result | 400 |
 
-## Project structure
+Query parameters for `/stations` and `/api/stations`:
 
-```
-server.js              server, route table, logging, errors
-lib/calculator.js      pure function: input -> result
-lib/validate.js        validation, returns { ok, values, errors }
-lib/storage.js         history.json with fs/promises and a write queue
-lib/http-utils.js      sendHtml, sendJson, readBody, parseQuery
-lib/pages.js           HTML pages (result, about, errors)
-public/index.html      form page
-public/style.css       styles
-tests/calculator.test.js
-```
-
-## Screenshots
-
-| Form | Result |
+| Parameter | Values |
 |---|---|
-| ![Form](docs/screenshots/form.png) | ![Result](docs/screenshots/result.png) |
+| q | text, searched in name, address and description |
+| status | active, maintenance, closed |
+| sort | name, capacity, availableBikes, openedAt |
+| order | asc, desc |
+| page, limit | whole numbers from 1 (limit up to 100) |
 
-| 400 page | Postman /api/calculate |
-|---|---|
-| ![400](docs/screenshots/error-400.png) | ![Postman](docs/screenshots/postman.png) |
+Pages show 6 stations by default. The API returns all stations if `limit` is not given.
+
+Error example: `{ "error": "NotFound", "message": "Station not found" }`
+
+## Business rules
+
+They are in `services/stations.service.js`:
+
+1. `availableBikes` cannot be more than `capacity` → **400**. A station cannot hold more bikes than it has docks.
+2. The station name must be unique (upper and lower case are the same) → **409 Conflict**.
+
+In both cases the form is shown again with the message and the entered values.
+
+## Structure
+
+```
+app.js          creates and exports the app
+server.js       starts the server
+routes/         URL -> middleware and controller
+controllers/    req and res, choose HTML or JSON
+services/       business rules, search, filter, sort
+models/         reads and writes the JSON file
+middlewares/    logger, validate, load-item, not-found, error-handler
+schemas/        validation rules, also used for HTML attributes
+views/          EJS templates and partials
+public/         css and client-side js
+lib/            calculator.js from A1, error classes, student data
+tests/          calculator tests from A1, tests for pages, API and validator
+```
 
 ## Decisions
 
-The calculator is a pure function, so it is easy to test and can be reused in A2 without changes.
-The variant gives no price for the day pass or the subscription, so they are treated as free and
-pay-as-you-go is never the cheapest plan; to still show a useful result, the category compares the
-chosen plan with the cheapest one. When two plans cost the same, the plan that comes first in the
-list is shown as the cheapest. Writes to `history.json` go through a promise queue, so two requests
-at the same time do not overwrite each other. Routes are stored in a `Map`, so 404 and 405 are
-handled in one place.
+- One schema is used for create, update and the HTML attributes of the form.
+- `validate` and the service only create an error. The error handler decides what to send: JSON, the form with messages, or the error page.
+- The calculation history from A1 was removed, because A2 does not need it.
+- Supertest is a development dependency for tests. Runtime packages are only `express` and `ejs`.
+
+## Screenshots
+
+List with filters
+
+![List](docs/screenshots/list-filters.png)
+
+Form with errors
+
+![Form with errors](docs/screenshots/form-errors.png)
+
+Details
+
+![Details](docs/screenshots/details.png)
+
+404 page
+
+![404](docs/screenshots/404.png)
+
+`<script>` test: the name is shown as text and no alert appears
+
+![Script test](docs/screenshots/script-test.png)
+
+Calculator
+
+![Calculator](docs/screenshots/calculator.png)
