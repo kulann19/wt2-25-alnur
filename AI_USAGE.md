@@ -38,3 +38,19 @@ I can explain every part of the code at the defense.
 ## What I did myself
 
 - (Write here what you really checked and changed.)
+
+# Assignment 3
+
+## Tools
+
+- Claude (Anthropic)
+
+## What AI was used for
+
+- Database design, schema.sql and seed.sql.
+- First version of the code: repositories, services, transactions, report, JSON API and CityBikes client.
+- Tests, Postman collection and draft of README.md.
+
+## What I did myself
+
+- (Write here what you really checked and changed.)
