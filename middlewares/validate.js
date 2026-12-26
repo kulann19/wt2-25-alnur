@@ -8,8 +8,10 @@ function isRealDate(text) {
 }
 
 // Checks one field. Returns { value } or { error }.
-function checkField(raw, rule) {
+function checkField(input, rule) {
   const { label, type, min, max } = rule;
+  // JSON can have real numbers, forms and queries always have strings.
+  const raw = typeof input === 'number' ? String(input) : input;
 
   if (raw !== undefined && raw !== null && typeof raw !== 'string') {
     return { error: `${label} must be a single value` }; // ?q=a&q=b gives an array
@@ -23,6 +25,7 @@ function checkField(raw, rule) {
   if (type === 'string') {
     if (min !== undefined && text.length < min) return { error: `${label} must have at least ${min} characters` };
     if (max !== undefined && text.length > max) return { error: `${label} must have at most ${max} characters` };
+    if (rule.pattern && !rule.pattern.test(text)) return { error: `${label} must look like ${rule.example}` };
     return { value: text };
   }
 
@@ -55,7 +58,7 @@ function checkField(raw, rule) {
 }
 
 // Middleware factory: validate(schema) returns a middleware for this schema.
-// source is 'body' for forms and 'query' for the part after "?".
+// source is 'body' for forms and JSON and 'query' for the part after "?".
 function validate(schema, source = 'body') {
   return (req, res, next) => {
     const raw = req[source] || {};
