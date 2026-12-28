@@ -1,4 +1,6 @@
 const stationsService = require('../services/stations.service');
+const citybikes = require('../services/citybikes.client');
+const config = require('../lib/config');
 const { stationSchema, listQuerySchema } = require('../schemas/station.schema');
 
 const PAGE_SIZE = 6;
@@ -24,7 +26,7 @@ async function list(req, res) {
 
   if (isApi(req)) {
     const result = await stationsService.list(query);
-    res.json(result.items);
+    res.json({ data: result.items, meta: { page: result.page, limit: result.limit, total: result.total } });
     return;
   }
 
@@ -40,8 +42,13 @@ async function list(req, res) {
   });
 }
 
-function show(req, res) {
+async function show(req, res) {
   if (isApi(req)) {
+    // ?include=external adds a real bike network, to compare it with our station
+    if (req.validated.include === 'external') {
+      const { data } = await citybikes.getNetwork(config.citybikes.network);
+      req.item.external = data;
+    }
     res.json(req.item);
     return;
   }
@@ -78,16 +85,28 @@ function showForm(req, res) {
 
 async function create(req, res) {
   const station = await stationsService.create(req.validated);
+  if (isApi(req)) {
+    res.status(201).location(`/api/stations/${station.id}`).json(station);
+    return;
+  }
   res.redirect(303, `/stations/${station.id}?msg=created`);
 }
 
 async function update(req, res) {
-  await stationsService.update(req.item.id, req.validated);
+  const station = await stationsService.update(req.item.id, req.validated);
+  if (isApi(req)) {
+    res.json(station);
+    return;
+  }
   res.redirect(303, `/stations/${req.item.id}?msg=updated`);
 }
 
 async function remove(req, res) {
-  await stationsService.remove(req.item.id);
+  await stationsService.remove(req.params.id);
+  if (isApi(req)) {
+    res.status(204).end();
+    return;
+  }
   res.redirect(303, '/stations?msg=deleted');
 }
 

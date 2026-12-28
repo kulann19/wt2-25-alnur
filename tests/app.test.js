@@ -1,17 +1,15 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-
-// Work with a copy of the seed data. Must be set before app.js is loaded.
-const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'stations-'));
-process.env.STATIONS_FILE = path.join(folder, 'stations.json');
-fs.copyFileSync(path.join(__dirname, '..', 'data', 'stations.json'), process.env.STATIONS_FILE);
-test.after(() => fs.rmSync(folder, { recursive: true }));
-
 const request = require('supertest');
-const app = require('../app');
+const helper = require('./helpers/setup');
+
+let app;
+test.before(async () => {
+  await helper.prepare();
+  app = require('../app');
+});
+test.after(helper.close);
+
 const validate = require('../middlewares/validate');
 
 const valid = {
@@ -60,36 +58,43 @@ test('validate: collects all errors', () => {
   assert.deepEqual(Object.keys(error.fields), ['title', 'day', 'size']);
 });
 
-test('GET /api/stations returns an array', async () => {
+test('GET /api/stations returns data and meta', async () => {
   const res = await request(app).get('/api/stations');
   assert.equal(res.status, 200);
-  assert.ok(res.body.length >= 8);
+  assert.equal(res.body.data.length, 10);
+  assert.deepEqual(res.body.meta, { page: 1, limit: 10, total: 10 });
 });
 
 test('GET /api/stations: search, filter and sort', async () => {
   const found = await request(app).get('/api/stations?q=KBTU');
-  assert.equal(found.body.length, 1);
+  assert.equal(found.body.data.length, 1);
 
   const active = await request(app).get('/api/stations?status=active&sort=capacity&order=desc');
-  assert.ok(active.body.every((station) => station.status === 'active'));
-  const capacities = active.body.map((station) => station.capacity);
+  assert.ok(active.body.data.every((station) => station.status === 'active'));
+  const capacities = active.body.data.map((station) => station.capacity);
   assert.deepEqual(capacities, [...capacities].sort((a, b) => b - a));
 });
 
 test('GET /api/stations: wrong query values give 400 JSON', async () => {
-  for (const query of ['sort=id', 'order=up', 'status=unknown', 'q=a&q=b', 'page=0']) {
+  for (const query of ['sort=id', 'order=up', 'status=unknown', 'q=a&q=b', 'page=0', 'limit=51']) {
     const res = await request(app).get(`/api/stations?${query}`);
     assert.equal(res.status, 400, query);
     assert.equal(res.body.error, 'ValidationError');
   }
 });
 
-test('GET /api/stations/:id: 200 and 404', async () => {
+test('GET /api/stations/:id: 200, 400 and 404', async () => {
   const all = await request(app).get('/api/stations');
-  const one = await request(app).get(`/api/stations/${all.body[0].id}`);
-  assert.deepEqual(one.body, all.body[0]);
+  const one = await request(app).get(`/api/stations/${all.body.data[0].id}`);
+  const { bikes, ...station } = one.body;
+  assert.deepEqual(station, all.body.data[0]);
+  assert.equal(bikes.length, station.availableBikes);
 
-  const missing = await request(app).get('/api/stations/unknown');
+  const wrong = await request(app).get('/api/stations/unknown');
+  assert.equal(wrong.status, 400);
+  assert.doesNotMatch(wrong.text, /uuid/); // no raw database message
+
+  const missing = await request(app).get('/api/stations/00000000-0000-0000-0000-000000000000');
   assert.equal(missing.status, 404);
   assert.deepEqual(missing.body, { error: 'NotFound', message: 'Station not found' });
 });

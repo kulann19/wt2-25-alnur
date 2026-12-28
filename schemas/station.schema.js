@@ -19,7 +19,12 @@ const listQuerySchema = {
   sort: { label: 'Sort', type: 'enum', values: SORT_FIELDS },
   order: { label: 'Order', type: 'enum', values: ['asc', 'desc'] },
   page: { label: 'Page', type: 'integer', min: 1, max: 10000 },
-  limit: { label: 'Limit', type: 'integer', min: 1, max: 100 }
+  limit: { label: 'Limit', type: 'integer', min: 1, max: 50 }
 };
 
-module.exports = { stationSchema, listQuerySchema };
+// Query parameters of GET /api/stations/:id
+const detailsQuerySchema = {
+  include: { label: 'Include', type: 'enum', values: ['external'] }
+};
+
+module.exports = { stationSchema, listQuerySchema, detailsQuerySchema };

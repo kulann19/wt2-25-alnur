@@ -1,13 +1,24 @@
+const fromDatabaseError = require('../lib/db-errors');
+
 // Express recognises an error handler by its four parameters,
 // so "next" must stay here.
-function errorHandler(err, req, res, next) {
+function errorHandler(originalError, req, res, next) {
   if (res.headersSent) {
-    next(err);
+    next(originalError);
     return;
   }
 
-  const isClientError = err.status >= 400 && err.status < 500;
-  const status = isClientError ? err.status : 500;
+  // HTML forms can only send POST, so pages delete with POST /stations/:id/delete.
+  const isDelete = req.method === 'DELETE' || req.path.endsWith('/delete');
+  const err = fromDatabaseError(originalError, isDelete);
+  if (err !== originalError) {
+    // The real database message is only for the server log.
+    console.error(`Database error ${originalError.code}: ${originalError.message}`);
+  }
+
+  // 502 and 504 are set by the client of the external API.
+  const isExpected = (err.status >= 400 && err.status < 500) || err.status === 502 || err.status === 504;
+  const status = isExpected ? err.status : 500;
   let name = err.name;
   let message = err.message;
 

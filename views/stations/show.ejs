@@ -20,4 +20,20 @@
     <a class="button secondary" href="/stations">Back to the list</a>
   </div>
 </section>
+
+<section class="card">
+  <h2>Bikes at this station</h2>
+  <% if (station.bikes.length === 0) { %>
+    <p>No bikes here.</p>
+  <% } else { %>
+    <table>
+      <thead><tr><th>Code</th><th>Model</th></tr></thead>
+      <tbody>
+        <% for (const bike of station.bikes) { %>
+          <tr><td><%= bike.code %></td><td><%= bike.model %></td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
 <%- include('../partials/footer') %>

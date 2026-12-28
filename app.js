@@ -17,6 +17,7 @@ app.locals.student = student; // the footer is on every page
 
 // 1. parsers and static files
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
+app.use(express.json({ limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // 2. logger
