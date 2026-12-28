@@ -53,4 +53,7 @@ I can explain every part of the code at the defense.
 
 ## What I did myself
 
-- (Write here what you really checked and changed.)
+- Installed PostgreSQL 18, created the databases and set up .env.
+- Ran db:setup and checked the stations page in the browser.
+- Checked the CityBikes API with the real Astana network.
+- Imported the Postman collection and ran it: 64 of 64 tests passed.
